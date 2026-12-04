@@ -4,7 +4,7 @@
 Module
     srp_checker.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2026 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     quality-gates-py is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -29,7 +29,7 @@ from os.path import isdir, join
 from sys import stdout, exit
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/quality-gates-py'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/quality-gates-py'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/quality-gates-py/blob/dev/LICENSE'
 __version__ = '1.0.0'
@@ -37,13 +37,11 @@ __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
 
-
 # Maximum methods allowed per class.
 MAX_METHODS_PER_CLASS = 15
 
 # Maximum logical lines allowed per method.
 MAX_LOGICAL_LINES_PER_METHOD = 180
-
 
 def count_logical_lines(method_node: FunctionDef | AsyncFunctionDef) -> int:
     '''
@@ -77,7 +75,6 @@ def count_logical_lines(method_node: FunctionDef | AsyncFunctionDef) -> int:
                 logical_lines.add(node.lineno)
 
     return len(logical_lines)
-
 
 def check_srp(package_dir: str, verbose: bool, logger: Logger) -> None:
     '''
@@ -150,7 +147,6 @@ def check_srp(package_dir: str, verbose: bool, logger: Logger) -> None:
     logger.info("✅ Quality Gate Pass: SRP constraints are respected.")
     exit(0)
 
-
 def main() -> None:
     '''
         Parse CLI arguments and trigger SRP verification.
@@ -183,7 +179,6 @@ def main() -> None:
     logger: Logger = getLogger(__name__)
 
     check_srp(args.package_dir, args.verbose, logger)
-
 
 if __name__ == '__main__':
     main()

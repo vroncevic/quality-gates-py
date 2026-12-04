@@ -4,7 +4,7 @@
 Module
     interfaces_checker.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2026 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     quality-gates-py is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -32,14 +32,13 @@ from os.path import isdir, join
 from sys import stdout, exit
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/quality-gates-py'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/quality-gates-py'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/quality-gates-py/blob/dev/LICENSE'
 __version__ = '1.0.0'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
-
 
 def get_base_name(node: AST) -> str | None:
     '''
@@ -51,13 +50,13 @@ def get_base_name(node: AST) -> str | None:
     '''
     if isinstance(node, Subscript):
         return get_base_name(node.value)
+
     if isinstance(node, Name):
         return node.id
     elif isinstance(node, Attribute):
         return node.attr
 
     return None
-
 
 def is_dataclass(class_node: ClassDef) -> bool:
     '''
@@ -74,7 +73,6 @@ def is_dataclass(class_node: ClassDef) -> bool:
             return True
 
     return False
-
 
 def inherits_from(class_node: ClassDef, exception_names: set[str]) -> bool:
     '''
@@ -93,7 +91,6 @@ def inherits_from(class_node: ClassDef, exception_names: set[str]) -> bool:
 
     return False
 
-
 def extract_methods_and_properties(class_node: ClassDef) -> set[str]:
     '''
         Extracts names of all methods and properties defined within the class.
@@ -107,7 +104,6 @@ def extract_methods_and_properties(class_node: ClassDef) -> set[str]:
         if isinstance(item, (FunctionDef, AsyncFunctionDef)):
             members.add(item.name)
     return members
-
 
 def check_interfaces(package_dir: str, verbose: bool, logger: Logger) -> None:
     '''
@@ -229,7 +225,6 @@ def check_interfaces(package_dir: str, verbose: bool, logger: Logger) -> None:
     logger.info("✅ Quality Gate Pass: All structural protocols are correctly implemented by concrete classes.")
     exit(0)
 
-
 def main() -> None:
     '''
         Parse CLI arguments and trigger interface verification.
@@ -262,7 +257,6 @@ def main() -> None:
     logger: Logger = getLogger(__name__)
 
     check_interfaces(args.package_dir, args.verbose, logger)
-
 
 if __name__ == '__main__':
     main()

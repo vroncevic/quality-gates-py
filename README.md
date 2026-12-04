@@ -68,7 +68,7 @@ Verifies that concrete classes in the codebase correctly implement structural pr
   1. Scans the package for protocol definitions (class names starting with `I` followed by an uppercase letter, e.g., `IRepository`).
   2. Extracts all methods and properties declared on these protocol classes.
   3. Scans concrete classes and verifies that they implement all methods and properties expected by their matching protocol (e.g., class `Repository` is checked against `IRepository`).
-  4. Excludes dataclasses, exceptions, and specified base classes from verification.
+  4. Excludes `__init__.py` modules, interface modules starting with `i` followed by an uppercase letter, dataclasses, exceptions, and specified base classes from verification.
 
 - **CLI Usage**:
   ```bash
@@ -83,7 +83,7 @@ Verifies that concrete classes in the codebase correctly implement structural pr
 
 ### 2. Interface Segregation Principle (ISP) Checker
 
-Enforces interface segregation constraints by warning or failing if any interface/protocol becomes too "fat" (declares too many abstract methods).
+Enforces interface segregation constraints by failing if any interface/protocol becomes too "fat" (declares too many abstract methods).
 
 - **How it works**:
   1. Scans for interface classes (named starting with `I` followed by an uppercase letter, or defined in modules whose names start with `i` followed by an uppercase letter).
@@ -171,7 +171,7 @@ For issues, questions, or feature requests, please:
 
 1. Check the [Issues](https://github.com/vroncevic/quality-gates-py/issues) section.
 2. Open a new issue with detailed reproduction steps or information.
-3. Contact the development team at [elektron.ronca@gmail.com].
+3. Contact the development team at [elektron.ronca@gmail.com](mailto:elektron.ronca@gmail.com).
 
 ---
 
